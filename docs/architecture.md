@@ -11,3 +11,7 @@ The foundation is a standalone, no-build browser implementation, not a full port
 ## Spatial diagnostics (v2)
 
 Grid dimensions are bounded by image dimensions; each pixel belongs to exactly one cell via floor(x * cols / width) and floor(y * rows / height). Each cell reports light fraction, mean darkness and mean adjacent-pixel contrast (edges assigned to their right/bottom endpoint). The overlay maps low values to cyan and high values to red. It is a descriptive grid, not learned saliency or object segmentation. Otsu maximizes between-class variance on rounded 8-bit luminance; ties use the lowest split and a uniform image returns null. Pixels at or below the split belong to the lower class. Balance is 1 - absolute half-mass difference / total darkness; a center pixel contributes equally to both halves, and empty mass returns null. Report schema 2 includes cell counts and metrics.
+
+## Workspace geometry (v3)
+
+Each viewport maintains an independent CSS-pixel transform. Zoom preserves the source point under the cursor and is bounded to 0.25–16 times fit scale. Region selection maps pointer coordinates to sampled image coordinates, orders corners, floors lower bounds, ceils upper bounds and clips to the image. Cropped RGBA is copied row by row; no overlay pixels enter the analysis. Report schema 3 adds regions with sampled bounds and metrics. View resize resets fit; loading a new image clears the previous ROI. No persistence is implemented yet.

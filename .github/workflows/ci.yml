@@ -21,3 +21,6 @@ jobs:
       - run: node --check src/studio.mjs
       - run: node --check src/engine.mjs
       - run: node --check src/spatial.mjs
+
+      - run: node --check src/viewport.mjs
+      - run: node --check src/geometry.mjs

@@ -3,7 +3,7 @@
 <h1>Aesthion</h1>
 <p><strong>Computational Aesthetics &amp; Multimodal Art Systems</strong></p>
 <p>Analyze visual structure. Compare transformations. Build reproducible art workflows.</p>
-<p><img src="https://img.shields.io/badge/version-0.1.0--beta.1-658d83" alt="Version"> <img src="https://img.shields.io/badge/processing-local--first-253c43" alt="Local first"></p>
+<p><img src="https://img.shields.io/badge/version-0.1.0--beta.2-658d83" alt="Version"> <img src="https://img.shields.io/badge/processing-local--first-253c43" alt="Local first"></p>
 </div>
 
 ## Overview
@@ -21,6 +21,9 @@ An experimental computational art workbench inspired by Chinese painting analysi
 - Spatial grid diagnostics: ink density, light-region ratio and local edge contrast overlays.
 - Otsu histogram split and horizontal/vertical darkness balance.
 - Versioned JSON report with spatial cell data.
+
+- Professional three-column workspace with independent image viewports, diagnostic layer switching, cursor-anchored zoom, pan, fit and rectangular ROI analysis.
+- Region reports contain pixel bounds and measured image features (sampled resolution); no image uploads to a server.
 
 ## Quick start
 

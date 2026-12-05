@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.1.0-beta.2 — 2026-12-05
+
+- Replace landing-page layout with navigation, two interactive viewports, inspector and comparison panel.
+- Implement cursor-anchored zoom, pan, fit, keyboard navigation and rectangular ROI selection.
+- Add sampled-pixel ROI analysis and report schema v3; preserve full-image and spatial metrics.
+- Add geometry tests and CI syntax checks for new modules. Framework migration remains pending.
+
 ## 0.1.0-beta.1 — 2026-12-05
 
 - Add spatial diagnostics, grid heatmaps, Otsu threshold estimation and darkness balance.

@@ -1,0 +1,6 @@
+import test from 'node:test';import assert from 'node:assert/strict';import {fitView,imagePoint,zoomAt,regionFromPoints,cropPixels} from '../src/geometry.mjs';
+test('fit preserves aspect and centers',()=>assert.deepEqual(fitView(100,50,200,200),{scale:2,x:0,y:50}));
+test('zoom preserves cursor anchor',()=>{const v=fitView(100,50,200,200);assert.deepEqual(imagePoint(zoomAt(v,40,80,2,v.scale),40,80),imagePoint(v,40,80));});
+test('zoom clamps to fit-relative limits',()=>{const v=fitView(100,50,200,200);assert.equal(zoomAt(v,0,0,100,2).scale,32);assert.equal(zoomAt(v,0,0,.0001,2).scale,.5);});
+test('region is ordered, clamped and integer',()=>{assert.deepEqual(regionFromPoints({x:5.8,y:6.2},{x:-1,y:2.2},5,5),{x:0,y:2,width:5,height:3});assert.equal(regionFromPoints({x:-5,y:0},{x:-2,y:4},5,5),null);});
+test('ROI preserves source row order',()=>{const a=new Uint8ClampedArray([1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16]);assert.deepEqual([...cropPixels(a,2,2,{x:1,y:0,width:1,height:2})],[5,6,7,8,13,14,15,16]);assert.throws(()=>cropPixels(a,2,2,{x:1,y:0,width:2,height:1}));});
