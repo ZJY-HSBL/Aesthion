@@ -3,7 +3,7 @@
 <h1>Aesthion</h1>
 <p><strong>Computational Aesthetics &amp; Multimodal Art Systems</strong></p>
 <p>Analyze visual structure. Compare transformations. Build reproducible art workflows.</p>
-<p><img src="https://img.shields.io/badge/version-0.1.0--beta.2-658d83" alt="Version"> <img src="https://img.shields.io/badge/processing-local--first-253c43" alt="Local first"></p>
+<p><img src="https://img.shields.io/badge/version-0.1.0--beta.3-658d83" alt="Version"> <img src="https://img.shields.io/badge/processing-local--first-253c43" alt="Local first"></p>
 </div>
 
 ## Overview
@@ -25,6 +25,10 @@ An experimental computational art workbench inspired by Chinese painting analysi
 - Professional three-column workspace with independent image viewports, diagnostic layer switching, cursor-anchored zoom, pan, fit and rectangular ROI analysis.
 - Region reports contain pixel bounds and measured image features (sampled resolution); no image uploads to a server.
 
+- Configurable four-component visual profile with normalized contributions and explicit missing-data handling.
+- Contextual spatial deviation overlay and same-profile reference/variation verification.
+- Local report snapshot history (20 entries), JSON export and deletion; no image storage.
+
 ## Quick start
 
 No build dependencies or model API keys. From the repository root:
@@ -41,7 +45,7 @@ npm test
 
 ## Validation & releases
 
-The Validation workflow checks the engine and spatial tests on Node.js 20 and 22. To publish a pre-release, run the **Publish pre-release** workflow on main. It validates the committed code, creates a versioned source archive and SHA-256 checksum, and publishes a pre-release from the package version. Each version must be unique. Workflow execution requires repository Actions permissions.
+The Validation workflow checks the engine and spatial tests on Node.js 20 and 22. The **Publish pre-release** workflow runs on package.json changes pushed to main, or can be triggered manually. Existing release versions are not overwritten. It validates the committed code, creates a versioned source archive and SHA-256 checksum, and publishes a pre-release from the package version. Each version must be unique. Workflow execution requires repository Actions permissions.
 
 ## Roadmap
 

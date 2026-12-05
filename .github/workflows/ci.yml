@@ -24,3 +24,4 @@ jobs:
 
       - run: node --check src/viewport.mjs
       - run: node --check src/geometry.mjs
+      - run: node --check src/aesthetics.mjs

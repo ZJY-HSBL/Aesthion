@@ -1,5 +1,13 @@
 # Changelog
 
+## 0.1.0-beta.3 — 2026-12-05
+
+- Add configurable four-component computational aesthetics profile and per-component score contributions.
+- Detect contextual deviations using neighboring spatial-cell medians and expose an overlay.
+- Verify reference/variation score changes under identical profiles and reject incomparable feature coverage.
+- Add local history for up to 20 report snapshots, export and deletion; report schema v4.
+- Add aesthetics regression tests and automatic pre-release trigger for package version changes.
+
 ## 0.1.0-beta.2 — 2026-12-05
 
 - Replace landing-page layout with navigation, two interactive viewports, inspector and comparison panel.
