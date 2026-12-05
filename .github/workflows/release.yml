@@ -1,0 +1,32 @@
+name: Publish pre-release
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  release:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: npm test
+      - run: node --check src/studio.mjs
+      - name: Package verified source
+        run: |
+          set -eu
+          version=$(node -p "require('./package.json').version")
+          case "$version" in *-*) ;; *) echo "Only pre-release versions supported"; exit 1;; esac
+          echo "TAG=v$version" >> "$GITHUB_ENV"
+          git archive --format=zip --output="Aesthion-$version.zip" --prefix="Aesthion/" HEAD
+          sha256sum "Aesthion-$version.zip" > SHA256SUMS.txt
+      - name: Publish immutable version
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -eu
+          gh release create "$TAG" Aesthion-*.zip SHA256SUMS.txt --target "$GITHUB_SHA" --prerelease --title "Aesthion $TAG" --generate-notes

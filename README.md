@@ -36,6 +36,10 @@ Open http://127.0.0.1:8080 and load the generated demo or your images. Run regre
 npm test
 ```
 
+## Validation & releases
+
+The Validation workflow checks the engine and spatial tests on Node.js 20 and 22. To publish a pre-release, run the **Publish pre-release** workflow on main. It validates the committed code, creates a versioned source archive and SHA-256 checksum, and publishes a pre-release from the package version. Each version must be unique. Workflow execution requires repository Actions permissions.
+
 ## Roadmap
 
 | Milestone | Scope |

@@ -4,6 +4,8 @@
 
 - Add spatial diagnostics, grid heatmaps, Otsu threshold estimation and darkness balance.
 - Extend report schema to v2 with cell-level measurements.
+- Align diagnostic overlay cell boundaries exactly with the sampled pixel partition.
+- Add Node.js CI and manually triggered pre-release packaging with SHA-256 checksums.
 - Add spatial regression tests and document reproducible formulas.
 - Preserve the standalone browser architecture; framework migration remains pending.
 
