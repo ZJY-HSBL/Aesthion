@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.1.0-beta.1 — 2026-12-05
+
+- Add spatial diagnostics, grid heatmaps, Otsu threshold estimation and darkness balance.
+- Extend report schema to v2 with cell-level measurements.
+- Add spatial regression tests and document reproducible formulas.
+- Preserve the standalone browser architecture; framework migration remains pending.
+
 ## 0.1.0-dev — 2026-12-05
 
 - Initialize Aesthion branding and standalone browser workspace.
