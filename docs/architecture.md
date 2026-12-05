@@ -1,0 +1,9 @@
+# Architecture
+
+Browser workspace -> Canvas RGBA sampling -> pure deterministic engine -> comparison / heuristic -> JSON report.
+
+Alpha is composited over white. Luminance is computed with Rec.709 coefficients on encoded RGB; five equal-width bins form an empirical distribution. Shannon entropy is divided by ln(5), skipping zero bins. The light-region ratio is the fraction above a configurable threshold (inclusive). The darkness-weighted centroid uses normalized pixel centers and is absent for white images. Edge contrast is mean absolute horizontal and vertical adjacent-pixel difference divided by 255. Chroma is the mean RGB channel range divided by 255. Input is downsampled to a maximum side of 1600 pixels.
+
+The heuristic follows the source project's ink/blank concept: 0.58 entropy weight, 0.42 blank fit, 0.35 illustrative target. Unlike the source formula, probabilities are normalized without flooring. This is not a validated aesthetic measurement. The source project's remaining composition, poetry/seals, pigment and brushwork axes require migration and evidence-backed design.
+
+The foundation is a standalone, no-build browser implementation, not a full port of the source Vue/PyQt6 application. Source images and database are excluded pending rights review.

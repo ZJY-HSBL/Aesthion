@@ -1,0 +1,8 @@
+import test from 'node:test';import assert from 'node:assert/strict';import {analyze,compare,evaluate} from '../src/engine.mjs';
+const p=(...v)=>new Uint8Array(v);
+test('white and transparent pixels',()=>{for(const v of [p(255,255,255,255),p(0,0,0,0)]){const m=analyze(v,1,1);assert.equal(m.blankRatio,1);assert.equal(m.centroid,null);assert.equal(m.entropy,0);}});
+test('black centroid',()=>{const m=analyze(p(0,0,0,255),1,1);assert.deepEqual(m.centroid,{x:.5,y:.5});assert.equal(m.blankRatio,0);});
+test('two-tone distribution and contrast',()=>{const m=analyze(p(0,0,0,255,255,255,255,255),2,1);assert.deepEqual(m.tones,[.5,0,0,0,.5]);assert.ok(Math.abs(m.entropy-Math.log(2)/Math.log(5))<1e-12);assert.equal(m.edgeContrast,1);assert.equal(m.centroid.x,.25);});
+test('five tones have unit entropy',()=>{const m=analyze(p(0,0,0,255,60,60,60,255,120,120,120,255,180,180,180,255,255,255,255,255),5,1);assert.ok(Math.abs(m.entropy-1)<1e-12);});
+test('comparison handles missing centroid',()=>{const a=analyze(p(0,0,0,255),1,1),b=analyze(p(255,255,255,255),1,1);assert.equal(compare(a,b).blankRatio,1);assert.equal(compare(a,b).centroidShift,null);});
+test('validation and index',()=>{assert.throws(()=>analyze(p(0,0,0,255),2,1));assert.throws(()=>evaluate({entropy:2,blankRatio:0}));assert.throws(()=>evaluate({entropy:1,blankRatio:1},.35,.35,[0,0]));assert.ok(Math.abs(evaluate({entropy:1,blankRatio:.35}).score-100)<1e-10);});
