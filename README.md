@@ -1,13 +1,10 @@
 <div align="center">
 <img src="assets/logo.svg" width="100" alt="Aesthion logo">
 <h1>Aesthion</h1>
-<p><strong>Computational Aesthetics &amp; Multimodal Art Systems</strong></p>
-<p><img src="https://img.shields.io/badge/version-0.1.0--beta.3-658d83" alt="Version"> <img src="https://img.shields.io/badge/processing-local--first-253c43" alt="Local first"></p>
+<p><img src="https://img.shields.io/badge/version-0.1.0--beta.3-658d83" alt="Version"></p>
 </div>
 
-## Overview
-
-Aesthion is a browser-based tool for comparing images and measuring luminance, contrast, chroma, spatial balance and ink/blank-region heuristics. Processing runs locally. The original nine-module application has not been fully migrated.
+Compare two images in your browser and inspect their luminance, contrast, chroma, spatial balance and ink/blank-region proxies. Image processing is local. This version covers the image-analysis part of the original nine-module application.
 
 ## Image analysis
 
@@ -16,14 +13,11 @@ Aesthion is a browser-based tool for comparing images and measuring luminance, c
 - Adjustable light-region proxy, darkness-weighted centroid, edge contrast and chroma.
 - Comparative metrics, configurable ink/blank heuristic and JSON report export.
 - Generated demonstration and engine regression tests.
-
 - Spatial grid diagnostics: ink density, light-region ratio and local edge contrast overlays.
 - Otsu histogram split and horizontal/vertical darkness balance.
 - Versioned JSON report with spatial cell data.
-
 - Three-column workspace with independent image viewports, diagnostic layer switching, cursor-anchored zoom, pan, fit and rectangular ROI analysis.
 - Region reports contain pixel bounds and measured image features (sampled resolution); no image uploads to a server.
-
 - Configurable four-component visual profile with normalized contributions and explicit missing-data handling.
 - Contextual spatial deviation overlay and same-profile reference/variation verification.
 - Local report snapshot history (20 entries), JSON export and deletion; no image storage.
